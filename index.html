@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Graf Lintasan - Matematika Diskrit</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="hero">
+    <nav class="navbar">
+      <h2>Graf Lintasan</h2>
+      <div class="nav-menu">
+        <a href="#materi">Materi</a>
+        <a href="#kalkulator">Kalkulator</a>
+        <a href="#contoh">Contoh Soal</a>
+        <a href="#kuis">Kuis</a>
+      </div>
+    </nav>
+
+    <div class="hero-content">
+      <div>
+        <p class="badge">Matematika Diskrit</p>
+        <h1>Website Interaktif Materi Graf Lintasan</h1>
+        <p>
+          Pelajari pengertian graf lintasan, ciri-ciri lintasan, jenis-jenis lintasan,
+          serta cek apakah urutan simpul membentuk lintasan valid atau bukan.
+        </p>
+        <a href="#kalkulator" class="btn-primary">Coba Kalkulator</a>
+      </div>
+
+      <div class="graph-card">
+        <div class="node a">A</div>
+        <div class="node b">B</div>
+        <div class="node c">C</div>
+        <div class="node d">D</div>
+        <div class="line l1"></div>
+        <div class="line l2"></div>
+        <div class="line l3"></div>
+        <div class="line l4"></div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section id="materi" class="section">
+      <h2>Materi Graf Lintasan</h2>
+
+      <div class="grid">
+        <div class="card">
+          <h3>Apa itu Graf?</h3>
+          <p>
+            Graf adalah struktur dalam matematika diskrit yang terdiri dari kumpulan
+            simpul atau vertex dan sisi atau edge yang menghubungkan dua simpul.
+          </p>
+        </div>
+
+        <div class="card">
+          <h3>Apa itu Lintasan?</h3>
+          <p>
+            Lintasan adalah urutan simpul pada graf yang setiap pasangan simpul
+            berurutannya terhubung oleh sisi.
+          </p>
+          <div class="formula">A → B → C → D</div>
+        </div>
+
+        <div class="card">
+          <h3>Ciri-Ciri Lintasan</h3>
+          <ul>
+            <li>Terdiri dari urutan simpul yang saling terhubung.</li>
+            <li>Setiap pasangan simpul berurutan harus memiliki sisi.</li>
+            <li>Tidak harus kembali ke simpul awal.</li>
+            <li>Dapat berupa lintasan sederhana jika simpul tidak berulang.</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h3>Jenis Lintasan</h3>
+          <p>
+            Dalam teori graf, lintasan dapat dibedakan menjadi beberapa jenis,
+            seperti lintasan terbuka dan lintasan tertutup.
+          </p>
+          <p><b>Lintasan terbuka:</b> A → B → C → D</p>
+          <p><b>Lintasan tertutup:</b> A → B → C → A</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="kalkulator" class="section calculator-section">
+      <h2>Kalkulator Graf Lintasan</h2>
+      <p class="section-desc">
+        Masukkan daftar sisi graf dan urutan simpul. Program akan mengecek apakah
+        urutan tersebut membentuk lintasan valid atau bukan.
+      </p>
+
+      <div class="calculator-box">
+        <label for="edgesInput">Daftar Sisi Graf</label>
+        <textarea id="edgesInput" rows="4" placeholder="Contoh: A-B, B-C, C-D"></textarea>
+
+        <label for="pathInput">Urutan Lintasan</label>
+        <input id="pathInput" type="text" placeholder="Contoh: A-B-C-D" />
+
+        <button onclick="cekLintasan()" class="btn-primary">Cek Lintasan</button>
+        <button onclick="isiContoh()" class="btn-secondary">Isi Contoh</button>
+        <button onclick="resetKalkulator()" class="btn-danger">Reset</button>
+
+        <div id="hasilSirkuit" class="result-box"></div>
+
+        <canvas id="grafCanvas" width="700" height="700"></canvas>
+      </div>
+    </section>
+
+    <section id="contoh" class="section">
+      <h2>Contoh Soal dan Pembuktian Manual</h2>
+
+      <div class="accordion">
+        <button onclick="toggleContoh(1)">Contoh Soal 1</button>
+        <div id="contoh1" class="accordion-content">
+          <p><b>Soal:</b> Diketahui sisi graf: A-B, B-C, C-D. Apakah A-B-C-D merupakan lintasan?</p>
+          <p><b>Penyelesaian:</b></p>
+          <ul>
+            <li>A ke B memiliki sisi A-B.</li>
+            <li>B ke C memiliki sisi B-C.</li>
+            <li>C ke D memiliki sisi C-D.</li>
+          </ul>
+          <p><b>Kesimpulan:</b> A-B-C-D adalah lintasan valid.</p>
+        </div>
+
+        <button onclick="toggleContoh(2)">Contoh Soal 2</button>
+        <div id="contoh2" class="accordion-content">
+          <p><b>Soal:</b> Diketahui sisi graf: A-B, B-C. Apakah A-B-D merupakan lintasan?</p>
+          <p><b>Penyelesaian:</b></p>
+          <ul>
+            <li>A ke B memiliki sisi A-B.</li>
+            <li>B ke D tidak memiliki sisi B-D.</li>
+          </ul>
+          <p><b>Kesimpulan:</b> A-B-D bukan lintasan karena tidak ada sisi B-D.</p>
+        </div>
+
+        <button onclick="toggleContoh(3)">Contoh Soal 3</button>
+        <div id="contoh3" class="accordion-content">
+          <p><b>Soal:</b> Diketahui sisi graf: P-Q, Q-R, R-S. Apakah P-Q-R-S merupakan lintasan?</p>
+          <p><b>Penyelesaian:</b></p>
+          <ul>
+            <li>P ke Q valid.</li>
+            <li>Q ke R valid.</li>
+            <li>R ke S valid.</li>
+          </ul>
+          <p><b>Kesimpulan:</b> P-Q-R-S adalah lintasan valid.</p>
+        </div>
+
+        <button onclick="toggleContoh(4)">Contoh Soal 4</button>
+        <div id="contoh4" class="accordion-content">
+          <p><b>Soal:</b> Diketahui sisi graf: A-B, B-C, C-D. Apakah A-C-D merupakan lintasan?</p>
+          <p><b>Penyelesaian:</b></p>
+          <ul>
+            <li>A ke C tidak memiliki sisi A-C.</li>
+            <li>C ke D memiliki sisi C-D.</li>
+          </ul>
+          <p><b>Kesimpulan:</b> A-C-D bukan lintasan karena tidak ada sisi A-C.</p>
+        </div>
+
+        <button onclick="toggleContoh(5)">Contoh Soal 5</button>
+        <div id="contoh5" class="accordion-content">
+          <p><b>Soal:</b> Diketahui sisi graf: K-L, L-M, M-N. Apakah K-L-M-N merupakan lintasan?</p>
+          <p><b>Penyelesaian:</b></p>
+          <ul>
+            <li>K ke L memiliki sisi K-L.</li>
+            <li>L ke M memiliki sisi L-M.</li>
+            <li>M ke N memiliki sisi M-N.</li>
+          </ul>
+          <p><b>Kesimpulan:</b> K-L-M-N adalah lintasan valid.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="kuis" class="section quiz-section">
+      <h2>Kuis Graf Lintasan</h2>
+      <p class="section-desc">Jawab kuis berikut untuk menguji pemahamanmu.</p>
+
+      <div class="quiz-card">
+        <p><b>1. Lintasan adalah urutan simpul yang saling...</b></p>
+        <input type="text" id="q1" placeholder="Jawaban kamu" />
+      </div>
+
+      <div class="quiz-card">
+        <p><b>2. Apakah A-B-C-D dapat disebut lintasan jika semua sisi tersedia?</b></p>
+        <input type="text" id="q2" placeholder="Ya / Tidak" />
+      </div>
+
+      <div class="quiz-card">
+        <p><b>3. Apakah lintasan harus kembali ke simpul awal?</b></p>
+        <input type="text" id="q3" placeholder="Ya / Tidak" />
+      </div>
+
+      <div class="quiz-card">
+        <p><b>4. Jika tidak ada sisi antara dua simpul berurutan, apakah lintasan valid?</b></p>
+        <input type="text" id="q4" placeholder="Ya / Tidak" />
+      </div>
+
+      <div class="quiz-card">
+        <p><b>5. Apakah A-B-C-A termasuk lintasan?</b></p>
+        <input type="text" id="q5" placeholder="Ya / Tidak" />
+      </div>
+
+      <button onclick="cekKuis()" class="btn-primary">Cek Jawaban</button>
+
+      <div id="hasilKuis" class="result-box"></div>
+    </section>
+  </main>
+
+  <footer>
+    <p>Materi Graf Lintasan - Matematika Diskrit</p>
+    <p>Syakhira Rizkyta Mutiara Barnas | NIM 2506096 | Kelas 2B</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
